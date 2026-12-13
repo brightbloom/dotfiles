@@ -1,0 +1,99 @@
+onboarding = false
+
+[ui]
+status_indicators = "symbols"
+prompt_new_tab_name = false
+
+[ui.toast]
+delivery = "herdr"
+
+# tmux default keymap, with vim pane keys on jkl; (QWERTY) and neio (Colemak)
+# in place of hjkl. Keys that collide with the vim keys (n, o, l, ;) give
+# up their tmux action.
+[keys]
+prefix = "ctrl+space"
+help = "prefix+?"
+
+# Tabs (tmux windows)
+new_tab = ["prefix+c", "ctrl+alt+c"]
+rename_tab = ["prefix+comma", "ctrl+alt+r"]
+close_tab = "prefix+ampersand"
+previous_tab = ["prefix+p", "ctrl+alt+["]
+next_tab = "ctrl+alt+]"
+switch_tab = ["prefix+1..9", "ctrl+alt+1..9"]
+
+# Workspaces (tmux sessions)
+switch_workspace = ["ctrl+alt+shift+1..9"]
+workspace_picker = ["prefix+w", "prefix+s"]
+settings = "prefix+shift+s"
+new_workspace = "prefix+shift+c"
+rename_workspace = ["prefix+$", "ctrl+alt+shift+r"]
+previous_workspace = "ctrl+alt+up"
+next_workspace = "ctrl+alt+down"
+detach = "prefix+d"
+
+# Panes
+split_vertical = ["prefix+%", "prefix+v"]
+split_horizontal = ["prefix+\"", "prefix+h"]
+close_pane = "prefix+x"
+zoom = "prefix+z"
+copy_mode = "prefix+["
+edit_scrollback = "prefix+shift+v"
+open_notification_target = "prefix+a"
+
+focus_pane_left = ["prefix+j", "prefix+n", "prefix+left"]
+focus_pane_down = ["prefix+k", "prefix+e", "prefix+down"]
+focus_pane_up = ["prefix+l", "prefix+i", "prefix+up"]
+focus_pane_right = ["prefix+semicolon", "prefix+o", "prefix+right"]
+
+swap_pane_left = ["prefix+shift+j", "prefix+shift+n"]
+swap_pane_down = ["prefix+shift+k", "prefix+shift+e"]
+swap_pane_up = ["prefix+shift+l", "prefix+shift+i"]
+swap_pane_right = ["prefix+shift+semicolon", "prefix+shift+o"]
+
+resize_pane_left = "prefix+ctrl+left"
+resize_pane_down = "prefix+ctrl+down"
+resize_pane_up = "prefix+ctrl+up"
+resize_pane_right = "prefix+ctrl+right"
+
+# Navigate mode
+navigate_pane_left = ["j", "n"]
+navigate_pane_down = ["k", "e"]
+navigate_pane_up = ["l", "i"]
+navigate_pane_right = ["semicolon", "o"]
+
+[[keys.command]]
+key = "prefix+space"
+type = "shell"
+command = "$HOME/.config/herdr/scripts/toggle-split.sh"
+description = "toggle split side by side / stacked"
+
+[[keys.command]]
+key = "prefix+!"
+type = "shell"
+command = "\"$HERDR_BIN_PATH\" pane move \"$HERDR_ACTIVE_PANE_ID\" --new-tab --focus"
+description = "break pane into its own tab"
+
+[[keys.command]]
+key = "prefix+@"
+type = "popup"
+command = "$HOME/.config/herdr/scripts/join-pane.sh"
+description = "join pane into another tab"
+width = "60%"
+height = "40%"
+
+[[keys.command]]
+key = "prefix+."
+type = "popup"
+command = "$HOME/.config/herdr/scripts/move-tab.py"
+description = "move tab to another workspace"
+width = "50%"
+height = "30%"
+
+[[keys.command]]
+key = "ctrl+alt+w"
+type = "popup"
+command = "$HOME/.config/herdr/scripts/confirm-close-pane.sh"
+description = "close pane after confirmation"
+width = "30%"
+height = "15%"

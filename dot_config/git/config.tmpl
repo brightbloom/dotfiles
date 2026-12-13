@@ -1,0 +1,42 @@
+[user]
+	name = {{ .name | quote }}
+	email = {{ .email | quote }}
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+
+[core]
+    pager = delta
+	editor = {{ .chezmoi.homeDir }}/.config/git/git-editor
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true  # use n and N to move between diff sections
+    dark = true
+    # light = true
+
+[merge]
+    conflictStyle = zdiff3
+
+[delta]
+    minus-style                   = syntax "#4b2a3d"
+    minus-non-emph-style          = syntax "#4b2a3d"
+    minus-emph-style              = syntax "#6b2e43"
+    minus-empty-line-marker-style = syntax "#4b2a3d"
+    line-numbers-minus-style      = "#e26a75"
+    plus-style                    = syntax "#2a4556"
+    plus-non-emph-style           = syntax "#2a4556"
+    plus-emph-style               = syntax "#305f6f"
+    plus-empty-line-marker-style  = syntax "#2a4556"
+    line-numbers-plus-style       = "#b8db87"
+    line-numbers-zero-style       = "#3b4261"
+[fetch]
+	prune = true
+
+# Must stay last so values in the included file override the ones above.
+[include]
+	path = ~/.config/git/config.adi

@@ -1,0 +1,49 @@
+#!/opt/homebrew/bin/bash
+# Git editor that opens Neovim in a new Herdr tab and blocks until Neovim exits.
+# Git (and lazygit) read the file once this script returns. Outside Herdr it runs
+# Neovim in the current terminal.
+#
+# The tab's shell runs ~/.zshenv first, which execs $GIT_EDITOR_RUNNER when set, so
+# .zshrc and the prompt are skipped.
+set -euo pipefail
+
+NVIM=/opt/homebrew/bin/nvim
+
+if [[ "${HERDR_ENV:-}" != 1 ]] || ! command -v herdr >/dev/null; then
+    exec "$NVIM" "$@"
+fi
+
+# Removed by the runner after Neovim exits.
+marker=$(mktemp -t git-editor)
+runner=$(mktemp -t git-editor-runner)
+# The tab inherits the Herdr server environment (PATH without /opt/homebrew/bin, no
+# NODE_EXTRA_CA_CERTS), so Neovim gets the caller's environment instead. HERDR_* stays
+# per-tab.
+for name in $(compgen -e); do
+    case $name in HERDR_* | SHLVL | PWD | OLDPWD | _) continue ;; esac
+    printf 'export %s=%q\n' "$name" "${!name}" >>"$runner"
+done
+printf '%q ' "$NVIM" "$@" >>"$runner"
+printf '\nrm -f %q\n' "$marker" >>"$runner"
+
+created=$(herdr tab create --cwd "$PWD" --label "git: ${1##*/}" \
+    --env "GIT_EDITOR_RUNNER=$runner" --focus)
+tab=$(jq -r '.result.tab.tab_id' <<<"$created")
+
+cleanup() {
+    rm -f "$marker" "$runner"
+    herdr tab close "$tab" >/dev/null 2>&1 || true
+    if [[ -n "${HERDR_TAB_ID:-}" ]]; then
+        herdr tab focus "$HERDR_TAB_ID" >/dev/null 2>&1 || true
+    fi
+}
+trap cleanup EXIT
+
+# Also stops if the tab is closed without the runner finishing (about once per second).
+i=0
+while [[ -e "$marker" ]]; do
+    sleep 0.05
+    if (( ++i % 20 == 0 )) && ! herdr tab get "$tab" >/dev/null 2>&1; then
+        break
+    fi
+done

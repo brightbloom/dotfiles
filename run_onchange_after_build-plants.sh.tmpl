@@ -1,0 +1,5 @@
+#!/bin/bash
+# plants hash: {{ include "dot_config/plants/Cargo.lock" | sha256sum }}{{ range glob (joinPath .chezmoi.sourceDir "dot_config/plants/src/*.rs") }} {{ include . | sha256sum }}{{ end }}
+set -e
+cd "$HOME/.config/plants"
+"$HOME/.cargo/bin/cargo" build --release

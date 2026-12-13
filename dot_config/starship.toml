@@ -1,0 +1,28 @@
+add_newline = true
+
+format = """
+$directory$git_branch$git_commit$git_state$git_status\
+$env_var\
+$cmd_duration$jobs$status
+$character"""
+
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+
+[git_commit]
+tag_disabled = false
+
+[cmd_duration]
+min_time = 2000
+format = "[$duration]($style) "
+
+[status]
+disabled = false
+
+[env_var.DEFMT_LOG]
+format = "[$env_value]($style) "
+style = "dimmed yellow"

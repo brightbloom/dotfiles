@@ -1,0 +1,87 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "ssh_connections": [
+    {
+      "host": "kernel",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/home/kernel/./"
+          ]
+        },
+        {
+          "paths": [
+            "/home/kernel/hello_kernel/./"
+          ]
+        }
+      ]
+    }
+  ],
+  "cli_default_open_behavior": "new_window",
+  "when_closing_with_no_tabs": "close_window",
+  "on_last_window_closed": "quit_app",
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "icon_theme": "Seti Icon Theme",
+  "edit_predictions": {
+    "provider": "copilot",
+  },
+  "which_key": {
+    "delay_ms": 200,
+    "enabled": true,
+  },
+  "autoscroll_on_clicks": true,
+  "vertical_scroll_margin": 4.5,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+  },
+  "vim_mode": true,
+  "base_keymap": "VSCode",
+  "sticky_scroll": {
+    "enabled": true,
+  },
+  "cursor_blink": true,
+  "buffer_font_family": "FiraCode Nerd Font",
+  "colorize_brackets": true,
+  "ui_font_size": 16,
+  "buffer_font_size": 16.0,
+  "theme": {
+    "mode": "dark",
+    "light": "Solarized Light",
+    "dark": "Catppuccin Mocha",
+  },
+  "languages": {
+    "Rust": {
+      "format_on_save": "on",
+    },
+  },
+}

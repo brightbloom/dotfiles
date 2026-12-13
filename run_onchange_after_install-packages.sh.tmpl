@@ -1,0 +1,4 @@
+#!/bin/bash
+# Brewfile hash: {{ include "dot_config/homebrew/Brewfile" | sha256sum }}
+set -e
+/opt/homebrew/bin/brew bundle --file="$HOME/.config/homebrew/Brewfile" --no-upgrade

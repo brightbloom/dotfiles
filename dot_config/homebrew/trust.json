@@ -1,0 +1,14 @@
+{
+  "trustedtaps": [
+    "mutagen-io/mutagen"
+  ],
+  "trustedformulae": [
+    "chipsalliance/verible/verible",
+    "messense/macos-cross-toolchains/armv7-unknown-linux-gnueabihf",
+    "mutagen-io/mutagen/mutagen"
+  ],
+  "trustedcasks": [
+    "macos-fuse-t/cask/fuse-t",
+    "macos-fuse-t/cask/fuse-t-sshfs"
+  ]
+}

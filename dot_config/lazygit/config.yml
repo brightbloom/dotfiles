@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
+
+gui:
+  showDivergenceFromBaseBranch: arrowAndNumber
+  showCommandLog: false
+  nerdFontsVersion: "3"
+  spinner:
+    frames:
+      - "🌕"
+      - "🌔"
+      - "🌓"
+      - "🌒"
+      - "🌑"
+      - "🌘"
+      - "🌗"
+      - "🌖"
+git:
+  diffRenderers:
+    # - type: extDiff
+    #   command: difft --color=always --background={{colorScheme}}
+    #     --context={{diffContext}} --width={{width}}
+    - command: delta --paging=never
+os:
+  edit: '~/.config/git/git-editor {{filename}}'
+  editAtLine: '~/.config/git/git-editor +{{line}} {{filename}}'
+  editAtLineAndWait: '~/.config/git/git-editor +{{line}} {{filename}}'
+  editInTerminal: false

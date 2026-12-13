@@ -1,0 +1,4 @@
+[".config/nvm"]
+    type = "archive"
+    url = "https://github.com/nvm-sh/nvm/archive/refs/tags/v0.40.4.tar.gz"
+    stripComponents = 1

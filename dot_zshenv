@@ -1,0 +1,15 @@
+# Skip rest of startup if running the git editor subprocess
+if [[ -n ${GIT_EDITOR_RUNNER:-} ]]; then
+  runner=$GIT_EDITOR_RUNNER
+  unset GIT_EDITOR_RUNNER
+  exec /opt/homebrew/bin/bash "$runner"
+fi
+
+# Startup profiling, run `ZSH_PROFILE=1 zsh -i`. The report prints at the end of zshrc.
+[[ -n $ZSH_PROFILE ]] && zmodload zsh/zprof
+
+# FPATH is exported (brew shellenv), so without -U every nested shell adds its
+# entries again on top of the inherited ones.
+typeset -U fpath
+
+. "$HOME/.cargo/env"
